@@ -15,6 +15,9 @@ The Git history remains the complete commit record. This file summarizes user-vi
 - Added three progressive jump platforms and tuned their true collider heights to 0.6 m, 0.96 m, and 1.1 m. Added a reusable Rapier parkour validation command that checks each landing's height and footprint.
 - Extended the Rapier validation command to check that a wall blocks the kinematic player capsule at the expected boundary.
 - Added a reset synchronization check to ensure the kinematic body and capsule collider return to the spawn together.
+- Smoothed gait playback speed against measured movement speed, added a short run-state hysteresis, and matched jump/landing playback to the measured clip lengths so quick speed changes and recovery do not snap or truncate the motion.
+- Improved chase-camera tracking with a smoothed look target, slight travel lead, collision checks, and a speed-linked sprint field of view; collision-corrected movement now also drives gait speed and camera lead.
+- Reset now clears grounded and landing state and restores the character's standing visual scale.
 - Added drag-to-orbit as a fallback when an embedded browser cannot grant pointer lock.
 
 ### Documentation

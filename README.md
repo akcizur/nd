@@ -2,6 +2,8 @@
 
 Browser-based third-person gameplay prototype focused on camera-relative movement, an orbit camera, and a collision-enabled practice arena. The active player is the supplied `Superhero_Male_FullBody` GLTF, animated with matching 65-joint clips from Quaternius's Universal Animation Library. A procedural humanoid remains available if either asset fails to load.
 
+Movement eases into and out of motion, carries momentum through run changes, and turns smoothly toward the camera-relative travel direction. Walk, sprint, and crouch gait playback follows the character's measured speed; jumping and landing blend into the locomotion clips. The chase camera eases its follow target, leads slightly into actual travel, avoids nearby geometry, and widens its field of view while sprinting.
+
 ## Run locally
 
 Requirements: Node.js 24 and Bun or npm.
