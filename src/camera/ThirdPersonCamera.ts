@@ -2,15 +2,15 @@ import * as THREE from 'three';
 
 export class ThirdPersonCamera {
   yaw = 0;
-  pitch = 0.24;
-  distance = 5.4;
-  height = 1.35;
-  minPitch = -0.15;
-  maxPitch = 0.72;
+  pitch = 0.17;
+  distance = 4.8;
+  height = 1.45;
+  minPitch = -0.22;
+  maxPitch = 0.68;
   sensitivity = 0.0028;
   touchTurnSpeed = 2.2;
-  minDistance = 2.3;
-  maxDistance = 8.2;
+  minDistance = 2.8;
+  maxDistance = 10.5;
 
   private current = new THREE.Vector3();
   private desired = new THREE.Vector3();

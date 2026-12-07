@@ -12,6 +12,8 @@ export class Input {
   private resetQueued = false;
   private menuQueued = false;
   private pointerLocked = false;
+  private mouseDragging = false;
+  private lastPointer = new THREE.Vector2();
   private mouseLook = new THREE.Vector2();
   private touchMove = new THREE.Vector2();
   private touchLook = new THREE.Vector2();
@@ -36,16 +38,35 @@ export class Input {
       this.mouseLook.set(0, 0);
     });
 
+    canvas.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button === 0) {
+        this.mouseDragging = true;
+        this.lastPointer.set(event.clientX, event.clientY);
+      }
+    });
+    window.addEventListener('pointermove', event => {
+      if (!this.mouseDragging || this.pointerLocked || event.pointerType !== 'mouse') return;
+      this.mouseLook.x += event.clientX - this.lastPointer.x;
+      this.mouseLook.y += event.clientY - this.lastPointer.y;
+      this.lastPointer.set(event.clientX, event.clientY);
+    });
+    window.addEventListener('pointerup', () => { this.mouseDragging = false; });
+    window.addEventListener('blur', () => { this.mouseDragging = false; });
     canvas.addEventListener('click', () => {
       if (window.matchMedia('(pointer:fine)').matches && document.pointerLockElement !== canvas) {
-        void canvas.requestPointerLock?.();
+        try {
+          const request = canvas.requestPointerLock?.();
+          if (request && typeof request.catch === 'function') void request.catch(() => undefined);
+        } catch {
+          // Pointer lock is unavailable in some embedded previews; dragging still orbits.
+        }
       }
     });
     document.addEventListener('pointerlockchange', () => {
       this.pointerLocked = document.pointerLockElement === canvas;
     });
     document.addEventListener('mousemove', e => {
-      if (this.pointerLocked) {
+      if (this.pointerLocked || this.mouseDragging) {
         this.mouseLook.x += e.movementX;
         this.mouseLook.y += e.movementY;
       }

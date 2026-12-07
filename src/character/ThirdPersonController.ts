@@ -2,15 +2,16 @@ import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import type {Input} from '../input/Input';
 import type {GameState,PlayerState} from '../core/GameState';
-import {createHumanoid,type HumanoidRig} from './Humanoid';
+import {createHumanoid,loadCharacterModel,type HumanoidRig} from './Humanoid';
 import type {PhysicsWorldHandle} from '../physics/PhysicsWorld';
 import {ThirdPersonCamera} from '../camera/ThirdPersonCamera';
 export class ThirdPersonController{
  readonly object=new THREE.Group();readonly humanoid:HumanoidRig;readonly velocity=new THREE.Vector3();readonly spawn=new THREE.Vector3(0,.9,0);readonly collider:RAPIER.Collider;readonly characterController:RAPIER.KinematicCharacterController;
- state:PlayerState='IDLE';grounded=false;crouched=false;walkSpeed=1.4;runSpeed=3.5;acceleration=12;braking=18;airControl=.28;gravity=-9.81;jumpSpeed=Math.sqrt(2*9.81*.45);visualRotationSharpness=11;
+ state:PlayerState='IDLE';grounded=false;crouched=false;walkSpeed=2.15;runSpeed=4.8;acceleration=16;braking=20;airControl=.36;gravity=-9.81;jumpSpeed=Math.sqrt(2*9.81*.58);visualRotationSharpness=11;
  private desired=new THREE.Vector3();private forward=new THREE.Vector3();private right=new THREE.Vector3();private relative=new THREE.Vector3();
  constructor(private readonly physics:PhysicsWorldHandle,private readonly input:Input,private readonly camera:ThirdPersonCamera,private readonly stateStore:GameState){
-  this.humanoid=createHumanoid();this.object.name='Player';this.object.add(this.humanoid.root);this.humanoid.root.position.y=-.9;this.object.position.copy(this.spawn);
+  this.humanoid=createHumanoid();this.object.name='Player';this.object.add(this.humanoid.root);this.humanoid.root.position.y=-.97;this.object.position.copy(this.spawn);
+  void loadCharacterModel(`${import.meta.env.BASE_URL}assets/models/superhero/Superhero_Male_FullBody.gltf`,`${import.meta.env.BASE_URL}assets/models/UAL1_Standard.glb`).then(({model,clips})=>this.humanoid.useModel(model,clips)).catch(error=>console.warn('Character model or animation library could not be loaded; using the built-in placeholder.',error));
   const desc=RAPIER.ColliderDesc.capsule(.58,.32).setTranslation(this.spawn.x,this.spawn.y,this.spawn.z);
   this.collider=physics.createCollider(desc);this.characterController=physics.createCharacterController(.015);this.characterController.setUp({x:0,y:1,z:0});this.characterController.setMaxSlopeClimbAngle(Math.PI/4);this.characterController.setMinSlopeSlideAngle(Math.PI/3);this.characterController.enableAutostep(.28,.18,true);
  }

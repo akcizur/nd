@@ -1,50 +1,51 @@
-# ND — Third Person Web Boilerplate
+# ND — Third-person movement playground
 
-A from-scratch web port of the *architecture* behind `MaximeCrp/third-person-controller-boilerplate`, rebuilt for TypeScript + Three.js + Phaser and GitHub Pages.
+Browser-based third-person gameplay prototype focused on a controllable character, orbit camera, and a small collision-enabled test arena. The current player model is supplied as `main_char.glb`; a procedural humanoid remains available as a loading fallback.
 
-Reference: https://github.com/MaximeCrp/third-person-controller-boilerplate
+## Run locally
 
-## Preserved controller ideas
-
-- separate gameplay/collision body and visual model
-- smooth visual rotation toward travel direction
-- clamped third-person orbit camera
-- walk / run / jump / fall
-- predictable desktop + mobile input
-- small test arena for controller iteration
-
-The reference project is Godot 4. Its README identifies Mixamo as its character asset source. This rebuild intentionally does not copy those assets or Godot project files.
-
-## Stack
-
-- TypeScript
-- Three.js 0.186.1
-- Rapier 3D 0.18.2
-- Phaser 4.2.1
-- Vite 8.3.3
-- GitHub Actions + GitHub Pages
-
-## Commands
+Requirements: Node.js 24 and Bun or npm.
 
 ```bash
-npm install
-npm run dev
-npm start
-npm run check
-npm run build
-npm run preview
+bun install
+bun run dev
 ```
+
+Useful checks:
+
+```bash
+bun run check
+bun run build
+bun run preview
+```
+
+`npm run dev`, `npm run check`, and `npm run build` are also defined. The GitHub Actions workflows currently use npm.
 
 ## Controls
 
-Desktop: WASD / arrows move, Shift run, Space jump, C crouch, R reset, Esc menu, click + mouse movement orbit the camera, mouse wheel zoom.
+- **WASD / arrows:** move relative to the camera
+- **Shift:** run
+- **Space:** jump
+- **C:** toggle crouch
+- **R:** reset position
+- **Esc:** pause or resume
+- **Mouse:** drag to orbit (pointer capture is used where available); wheel to zoom
+- **Touch:** left stick moves, right stick orbits; on-screen buttons run, jump, and crouch
 
-Mobile: left stick moves, right stick looks, RUN holds sprint and JUMP jumps.
+## Project layout
 
-## GitHub Pages
+- `src/core`: scene lifecycle, frame loop, and game state
+- `src/character`: movement controller and player visual
+- `src/camera`: third-person orbit camera
+- `src/input`: keyboard, mouse, and touch input
+- `src/physics`: Rapier world and collider helpers
+- `src/world`: collision-enabled practice arena
+- `public/assets/models`: locally served character models
 
-Production base is `/nd/`; local development uses `/`. The Pages workflow builds `dist/` and publishes it through the GitHub Pages artifact/deploy actions.
+The production Vite base path is `/nd/` for GitHub Pages; development uses `/`. Type checking and production build run in `.github/workflows/ci.yml`; deployment is defined in `.github/workflows/deploy.yml`.
 
-## FOSS assets
+## Asset and documentation policy
 
-The baseline player is an original procedural Three.js model, so the demo remains self-contained. FOSS/CC0 replacement sources and licensing rules are listed in `FOSS_ASSETS.md` and `public/assets/README.md`.
+`main_char.glb` was supplied by the user. The file contains a 152-joint humanoid rig but no animation clips or license metadata. Its license and redistribution rights are therefore marked as pending in [FOSS_ASSETS.md](FOSS_ASSETS.md). Confirm the rights before publishing or redistributing it.
+
+Record behavior changes in [CHANGELOG.md](CHANGELOG.md). Keep this README accurate when controls, commands, dependencies, architecture, or deployment change. Maintain priorities and known limits in [docs/PLAN.md](docs/PLAN.md). Record the exact source, title, author, and license for every new third-party asset.
