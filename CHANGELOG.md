@@ -17,6 +17,7 @@ The Git history remains the complete commit record. This file summarizes user-vi
 - Added a reset synchronization check to ensure the kinematic body and capsule collider return to the spawn together.
 - Smoothed gait playback speed against measured movement speed, added a short run-state hysteresis, and matched jump/landing playback to the measured clip lengths so quick speed changes and recovery do not snap or truncate the motion.
 - Improved chase-camera tracking with a smoothed look target, slight travel lead, collision checks, and a speed-linked sprint field of view; collision-corrected movement now also drives gait speed and camera lead.
+- Reduced ground acceleration and braking to give starts, stops, and walk-to-sprint changes more travel time; sprint animation now waits until the player has built up speed.
 - Reset now clears grounded and landing state and restores the character's standing visual scale.
 - Added drag-to-orbit as a fallback when an embedded browser cannot grant pointer lock.
 

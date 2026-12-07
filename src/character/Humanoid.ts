@@ -258,9 +258,10 @@ export function createHumanoid(): HumanoidRig {
       }
       if (activeAction) {
         const gaitSpeed = state === 'RUN' ? 4.8 : state === 'CROUCH_WALK' ? 1.33 : state === 'WALK' ? 2.15 : 1;
-        const targetRate = state === 'RUN' || state === 'WALK' || state === 'CROUCH_WALK'
-          ? THREE.MathUtils.clamp(speed / gaitSpeed, 0.62, 1.45)
-          : 1;
+        const targetRate = state === 'JUMP' ? 2.5 : state === 'LAND' ? 1.8
+          : state === 'RUN' || state === 'WALK' || state === 'CROUCH_WALK'
+            ? THREE.MathUtils.clamp(speed / gaitSpeed, 0.28, 1.35)
+            : 1;
         activeAction.timeScale = THREE.MathUtils.damp(activeAction.timeScale, targetRate, 7, dt);
       }
       animationMixer.update(dt);
