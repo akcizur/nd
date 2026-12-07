@@ -69,6 +69,9 @@ export class TestWorld {
 
   private obstacles() {
     const blocks = [
+      { x: 0, z: -7.5, hx: 1.65, hy: 0.3, hz: 1.5, material: 1 },
+      { x: 0, z: -11.2, hx: 1.65, hy: 0.62, hz: 1.5, material: 0 },
+      { x: 0, z: -15.1, hx: 1.65, hy: 0.95, hz: 1.5, material: 2 },
       { x: 5.2, z: -10.5, hx: 1.2, hy: 1.05, hz: 1.1, material: 0 },
       { x: 10.4, z: -13.8, hx: 1.35, hy: 1.3, hz: 1.25, material: 2 },
       { x: -5.2, z: -15.5, hx: 1.2, hy: 0.95, hz: 1.05, material: 1 },

@@ -1,6 +1,6 @@
 # ND — Third-person movement playground
 
-Browser-based third-person gameplay prototype focused on a controllable character, orbit camera, and a small collision-enabled test arena. The current player model is supplied as `main_char.glb`; a procedural humanoid remains available as a loading fallback.
+Browser-based third-person gameplay prototype focused on camera-relative movement, an orbit camera, and a collision-enabled practice arena. The active player is the supplied `Superhero_Male_FullBody` GLTF, animated with matching 65-joint clips from Quaternius's Universal Animation Library. A procedural humanoid remains available if either asset fails to load.
 
 ## Run locally
 
@@ -25,8 +25,8 @@ bun run preview
 
 - **WASD / arrows:** move relative to the camera
 - **Shift:** run
-- **Space:** jump
-- **C:** toggle crouch
+- **Space:** jump (with landing recovery)
+- **C:** toggle crouch (with crouch idle and movement clips)
 - **R:** reset position
 - **Esc:** pause or resume
 - **Mouse:** drag to orbit (pointer capture is used where available); wheel to zoom
@@ -40,12 +40,12 @@ bun run preview
 - `src/input`: keyboard, mouse, and touch input
 - `src/physics`: Rapier world and collider helpers
 - `src/world`: collision-enabled practice arena
-- `public/assets/models`: locally served character models
+- `public/assets/models`: locally served character rig, textures, and animation library
 
 The production Vite base path is `/nd/` for GitHub Pages; development uses `/`. Type checking and production build run in `.github/workflows/ci.yml`; deployment is defined in `.github/workflows/deploy.yml`.
 
 ## Asset and documentation policy
 
-`main_char.glb` was supplied by the user. The file contains a 152-joint humanoid rig but no animation clips or license metadata. Its license and redistribution rights are therefore marked as pending in [FOSS_ASSETS.md](FOSS_ASSETS.md). Confirm the rights before publishing or redistributing it.
+The active `Superhero_Male_FullBody` model was supplied by the user without license metadata; its redistribution status is pending in [FOSS_ASSETS.md](FOSS_ASSETS.md). The animation library is CC0 1.0, with its bundled license preserved in [docs/licenses/UAL-License.txt](docs/licenses/UAL-License.txt). Check the asset register before publishing or redistributing the model.
 
 Record behavior changes in [CHANGELOG.md](CHANGELOG.md). Keep this README accurate when controls, commands, dependencies, architecture, or deployment change. Maintain priorities and known limits in [docs/PLAN.md](docs/PLAN.md). Record the exact source, title, author, and license for every new third-party asset.

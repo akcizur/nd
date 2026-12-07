@@ -4,7 +4,7 @@ export class ThirdPersonCamera {
   yaw = 0;
   pitch = 0.17;
   distance = 4.8;
-  height = 1.45;
+  height = 0.85;
   minPitch = -0.22;
   maxPitch = 0.68;
   sensitivity = 0.0028;

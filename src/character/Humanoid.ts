@@ -211,12 +211,15 @@ export function createHumanoid(): HumanoidRig {
         RUN: 'Sprint_Loop',
         JUMP: 'Jump_Start',
         FALL: 'Jump_Loop',
+        LAND: 'Jump_Land',
+        CROUCH: 'Crouch_Idle_Loop',
+        CROUCH_WALK: 'Crouch_Fwd_Loop',
       };
       for (const [state, clipName] of Object.entries(desiredClips) as [PlayerState, string][]) {
         const clip = clips.find(candidate => candidate.name === clipName);
         if (!clip) continue;
         const action = animationMixer.clipAction(clip);
-        if (state === 'JUMP') {
+        if (state === 'JUMP' || state === 'LAND') {
           action.setLoop(THREE.LoopOnce, 1);
           action.clampWhenFinished = true;
         }
@@ -255,7 +258,7 @@ export function createHumanoid(): HumanoidRig {
       return;
     }
 
-    const moving = state === 'WALK' || state === 'RUN';
+    const moving = state === 'WALK' || state === 'RUN' || state === 'CROUCH_WALK';
     const run = state === 'RUN';
     const gaitSpeed = run ? 10.5 : 7.4;
     if (moving) phase += dt * gaitSpeed * THREE.MathUtils.clamp(speed / (run ? 3.5 : 1.8), 0.25, 1.4);
