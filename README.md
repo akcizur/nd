@@ -16,6 +16,7 @@ Useful checks:
 ```bash
 bun run check
 bun run build
+bun run validate:parkour
 bun run preview
 ```
 

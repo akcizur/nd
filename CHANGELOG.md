@@ -11,6 +11,10 @@ The Git history remains the complete commit record. This file summarizes user-vi
 - Added direct idle, walk, sprint, jump start/loop/landing, crouch idle, and crouch movement clips from Quaternius's matching 65-joint Universal Animation Library rig; retained the procedural fallback.
 - Corrected two image paths in the supplied GLTF so its normal maps load from the files present in the archive.
 - Lowered the third-person camera target to keep the full body inside the gameplay frame.
+- Attached the player capsule to a kinematic Rapier body so character-controller movement and obstacle queries use the supported body type.
+- Added three progressive jump platforms and tuned their true collider heights to 0.6 m, 0.96 m, and 1.1 m. Added a reusable Rapier parkour validation command that checks each landing's height and footprint.
+- Extended the Rapier validation command to check that a wall blocks the kinematic player capsule at the expected boundary.
+- Added a reset synchronization check to ensure the kinematic body and capsule collider return to the spawn together.
 - Added drag-to-orbit as a fallback when an embedded browser cannot grant pointer lock.
 
 ### Documentation

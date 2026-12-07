@@ -4,7 +4,7 @@ Keep the prototype focused on responsive third-person movement in a readable tes
 
 ## Priorities
 
-1. **Validate movement and animation.** Tune acceleration, stopping distance, camera-relative steering, crouch clearance, jump timing, landing recovery, and platform collision in browser gameplay.
+1. **Validate movement and animation.** Tune acceleration, stopping distance, camera-relative steering, crouch clearance, jump timing, landing recovery, and platform collision in browser gameplay. `bun run validate:parkour` confirms sequential landings on all three platform tops and their footprints; verify the same route through browser input when available.
 2. **Expand traversal.** Add varied platform heights and preserve a clear route from spawn to the jump course.
 4. **Check desktop and touch.** Verify pointer capture, camera orbit, pause/reset, multi-touch sticks, and responsive layout.
 5. **Resolve model provenance.** Confirm the author and redistribution license for `Superhero_Male_FullBody`; update `FOSS_ASSETS.md` before sharing a public build.
