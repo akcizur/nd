@@ -19,6 +19,7 @@ Useful checks:
 bun run check
 bun run build
 bun run validate:parkour
+bun run validate:movement
 bun run preview
 ```
 
